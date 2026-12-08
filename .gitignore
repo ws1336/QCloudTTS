@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+
+# Android Studio / IDEA
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 本地环境配置（含 SDK 路径，随机器不同）
+local.properties
+
+# 签名密钥（含测试 keystore，不入库）
+*.keystore
+*.jks
+
+# 构建产物 APK
+*.apk
+output-metadata.json
+
+# 系统 / 工具
+.DS_Store

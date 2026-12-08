@@ -1,0 +1,5 @@
+<resources>
+    <!-- 应用名同时作为系统 TTS 引擎列表中的显示名 -->
+    <string name="app_name">腾讯云TTS</string>
+    <string name="tts_service_label">腾讯云TTS</string>
+</resources>

@@ -1,0 +1,65 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 腾讯云流式 TTS SDK 需要：网络访问 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- 密钥配置界面 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 系统 TTS 引擎数据自检：设置页切换引擎时启动，返回可用音色列表 -->
+        <activity
+            android:name=".CheckVoiceDataActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.CHECK_TTS_DATA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 系统设置页「试听」的示例文本来源 -->
+        <activity
+            android:name=".GetSampleTextActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.GET_SAMPLE_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            系统级 TTS 引擎服务：
+            1. intent-filter 声明 android.intent.action.TTS_SERVICE（系统识别引擎的依据）
+            2. android:permission="android.permission.BIND_TTS_SERVICE"：
+               仅允许持有该系统权限的调用方（TTS 框架）绑定本服务
+            3. meta-data android.speech.tts 指向引擎描述 xml，settingsActivity
+               用于从系统 TTS 设置页跳转回本应用的配置界面
+        -->
+        <service
+            android:name=".TtsService"
+            android:exported="true"
+            android:label="@string/tts_service_label"
+            android:permission="android.permission.BIND_TTS_SERVICE">
+            <intent-filter>
+                <action android:name="android.intent.action.TTS_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech.tts"
+                android:resource="@xml/tts_engine" />
+        </service>
+    </application>
+</manifest>

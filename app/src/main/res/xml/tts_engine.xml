@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TTS 引擎描述：系统 TTS 设置页通过齿轮图标跳转到 settingsActivity -->
+<tts-engine xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.qcloudtts.engine.MainActivity" />
